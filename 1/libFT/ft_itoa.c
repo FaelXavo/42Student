@@ -6,7 +6,7 @@
 /*   By: rafxavie <rafxavie@student.42berlin.d      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/22 20:32:39 by rafxavie          #+#    #+#             */
-/*   Updated: 2026/11/26 17:10:47 by rafxavie         ###   ########.fr       */
+/*   Updated: 2026/11/26 17:46:06 by rafxavie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include "libft.h"
@@ -32,27 +32,24 @@ static unsigned int	ft_numlen(long n)
 
 char	*ft_itoa(int n)
 {
-	char			*str;
-	long			num;
-	unsigned int	len;
-	unsigned int	i;
+	char	*str;
+	long	num;
+	int		len;
 
 	num = n;
 	len = ft_numlen(num);
-	str = (char *)malloc(len + 1);
-	i = 0;
+	str = malloc(len);
 	if (num < 0)
 	{
-		str[i++] = '-';
+		str[0] = '-';
 		num *= -1;
 	}
-	num = ft_rev_long((long)num);
-	while (num > 10)
+	while(len > 0 && str[len] != '-')
 	{
-		str[i++] = '0' + (num % 10);
+		str[len-1] = num % 10;
 		num /= 10;
+		len --;
 	}
-	str[i] = '0' + num;
-	str[i + 1] = 0;
+		
 	return (str);
 }
