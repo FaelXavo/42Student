@@ -15,12 +15,7 @@ static unsigned int	ft_numlen(long n)
 {
 	unsigned int	len;
 
-	len = 0;
-	if (n < 0)
-	{
-		len++;
-		n *= -1;
-	}
+	len = 1;
 	while (n >= 10)
 	{
 		n /= 10;
@@ -29,7 +24,6 @@ static unsigned int	ft_numlen(long n)
 	return (len);
 }
 
-
 char	*ft_itoa(int n)
 {
 	char	*str;
@@ -37,19 +31,20 @@ char	*ft_itoa(int n)
 	int		len;
 
 	num = n;
-	len = ft_numlen(num);
-	str = malloc(len);
-	if (num < 0)
-	{
+	if (n < 0)
+		num = -num;
+	len = ft_numlen(num) + (n < 0);
+	str = malloc(len + 1);
+	if (!str)
+		return (NULL);
+	str[len] = '\0';
+	if (n < 0)
 		str[0] = '-';
-		num *= -1;
-	}
-	while(len > 0 && str[len] != '-')
+	while (len > (n < 0))
 	{
-		str[len-1] = num % 10;
+		len--;
+		str[len] = '0' + num % 10;
 		num /= 10;
-		len --;
 	}
-		
 	return (str);
 }

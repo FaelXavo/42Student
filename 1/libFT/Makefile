@@ -42,28 +42,26 @@ ft_lstadd_back.c\
 ft_lstdelone.c\
 ft_lstclear.c\
 ft_lstiter.c\
-ft_lstmap.c\
-test_class.c
+ft_lstmap.c
 
 CFLAGS = -Wall -Wextra -Werror
 OBJS := $(SRCS:.c=.o)
 
-all: ${NAME}
+all: $(NAME)
 
-${NAME}: ${OBJS}
-	ar -rcs ${NAME} ${OBJS}
+$(NAME): $(OBJS)
+	ar rcs $(NAME) $(OBJS)
 
-%.o: %.c
-	${CC} ${CFLAGS} -c $< -o $@
-	
+%.o: %.c libft.h
+	$(CC) $(CFLAGS) -c $< -o $@
+
 clean:
 	rm -f $(OBJS)
 
 fclean: clean
 	rm -f $(NAME)
 
-re: fclean all
+re: fclean
+	$(MAKE) all
 
-test: ${NAME}
-	${CC} ${CFLAGS} ${FILE} -L. -lft -o test
-	./test
+.PHONY: all clean fclean re
