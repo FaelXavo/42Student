@@ -1,10 +1,7 @@
-# Libft
-
 *This project was created as part of the 42 curriculum by rafxavie.*
 
-
-
-# Description
+# Libft
+## Description
 
 Libft is a project from the 42 School curriculum that consists of reimplementing a set of standard C library functions, as well as creating additional utility functions that can be reused in future projects.
 
@@ -14,7 +11,7 @@ The project is divided into the following parts:
 
 
 
-# Part 1 - Libc Functions
+## Part 1 - Libc Functions
 
 ```c
 int		ft_isalpha(int c);
@@ -53,7 +50,7 @@ char	*ft_strdup(const char *s);
 
 
 
-# Part 2 - Additional Functions
+## Part 2 - Additional Functions
 
 ```c
 char	*ft_substr(char const *s, unsigned int start, size_t len);
@@ -75,7 +72,7 @@ void	ft_putnbr_fd(int n, int fd);
 
 
 
-# Part 3 - Linked List Functions
+## Part 3 - Linked List Functions
 
 ```c
 t_list	*ft_lstnew(void *content);
@@ -100,29 +97,29 @@ t_list	*ft_lstmap(t_list *lst, void *(*f)(void *),
 
 
 
-# Compilation
+## Compilation
 
 A `Makefile` is included with the following rules:
 
-## Compile the library
+### Compile the library
 
 ```bash
 make
 ```
 
-## Remove object files
+### Remove object files
 
 ```bash
 make clean
 ```
 
-## Remove object files and the static library
+### Remove object files and the static library
 
 ```bash
 make fclean
 ```
 
-## Recompile everything
+### Recompile everything
 
 ```bash
 make re
@@ -130,7 +127,7 @@ make re
 
 ---
 
-# Usage
+## Usage
 
 To compile your project together with `libft.a`:
 
@@ -146,7 +143,7 @@ gcc main.c -L. -lft
 
 
 
-# Resources
+## Resources
 
 For all libc functions, only the official manual pages (`man`) were used.
 
@@ -158,7 +155,7 @@ For structs and linked lists:
 
 
 
-# Testing
+## Testing
 
 A `test_class.c` file was created to manually test all functions and as many edge cases as possible.
 
@@ -166,12 +163,8 @@ Afterwards, Libft testers found on GitHub were also used to verify that all func
 
 
 
-# Usage of AI
+## Usage of AI
 
-AI was used during this project only for understanding technical concepts and logical problems.
+It was not used to write any part of the code, but helped me to understand small concepts and testings.
 
-It was not used to write any part of the code.
-
-In moments where I was completely stuck, AI was occasionally used to help identify possible causes of error messages. Even in those cases, it was explicitly instructed not to provide code solutions or fully debug the implementation.
-
-AI was also used to correct grammatical mistakes of this README, besides giving me tips to make file look more professional, but again, it was not used to generate the text.
+AI was also used to correct grammatical mistakes of this README, besides giving me tips to make file look more professional and organized.
